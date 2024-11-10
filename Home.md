@@ -3,7 +3,7 @@ Welcome to the **Hopeful Horizons Wiki**! This wiki serves as a comprehensive re
 ## What’s in this Wiki?
 Our wiki is organized into key sections to provide clear and detailed documentation about Hopeful Horizons. Below are the main topics available:
 
-### 1. [Branch Naming Convention](#)
+### 1. [Branch Naming Convention](https://github.com/himmler-cdev/hopeHorizon/wiki/Branch%E2%80%90Naming%E2%80%90Convention)
 - Guidelines for naming branches in your Git repository.
 - Best practices to ensure consistency and clarity in the development workflow.
 
