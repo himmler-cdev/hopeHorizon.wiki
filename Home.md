@@ -7,7 +7,7 @@ Our wiki is organized into key sections to provide clear and detailed documentat
 - Guidelines for naming branches in your Git repository.
 - Best practices to ensure consistency and clarity in the development workflow.
 
-### 2. [UI Mockups + Description](#)
+### 2. [UI Mockups + Description](https://github.com/himmler-cdev/hopeHorizon/wiki/UI-Mockups---Description)
 - Visual representations of the user interface.
 - Explanations of the design and functionality of each part of the application.
 
