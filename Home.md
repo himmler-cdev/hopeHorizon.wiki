@@ -1,0 +1,16 @@
+Welcome to the **Hopeful Horizons Wiki**! This wiki serves as a comprehensive resource for understanding and navigating our mental health journaling application. Here, you'll find all the essential information about the project, including setup guides, feature explanations, and development guidelines.
+
+## What’s in this Wiki?
+Our wiki is organized into key sections to provide clear and detailed documentation about Hopeful Horizons. Below are the main topics available:
+
+### 1. [Branch Naming Convention](#)
+- Guidelines for naming branches in your Git repository.
+- Best practices to ensure consistency and clarity in the development workflow.
+
+### 2. [UI Mockups + Description](#)
+- Visual representations of the user interface.
+- Explanations of the design and functionality of each part of the application.
+
+---
+
+Explore each section to learn more about our development standards and application design!
