@@ -11,7 +11,7 @@ Our wiki is organized into key sections to provide clear and detailed documentat
 - Visual representations of the user interface.
 - Explanations of the design and functionality of each part of the application.
 
-### 3. [REST API Interface Specification](#)
+### 3. [REST API Interface Specification](https://github.com/himmler-cdev/hopeHorizon/wiki/REST-API-Interface-Specification)
 - Detailed specification of the RESTful API endpoints.
 - Information about request/response formats, authentication, and error handling.
 
