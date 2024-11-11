@@ -8,6 +8,8 @@
     2. [POST /api/token/refresh](#post-apitokenrefresh)
     3. [POST /api/token/verify](#post-apitokenverify)
 4. [Login/Logout](#loginlogout)
+    1. [POST /api/login](#post-apilogin)
+    2. [POST /api/logout](#post-apilogout)
 5. [Endpoints](#endpoints)
     1. [Profile](#profile)
         1. [GET /api/profile/](#get-apiprofile)
@@ -241,6 +243,8 @@ TODO define all error codes for the enpoints
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 401
 
 #### GET /api/profile/{username}
 - **Description**: Retrieve the logged in user profile.
@@ -257,6 +261,8 @@ TODO define all error codes for the enpoints
         "birthdate": string
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### POST /api/profile
 - **Description**: Create a new profile.
@@ -269,6 +275,19 @@ TODO define all error codes for the enpoints
         "birthdate": string
     }
     ```
+- **Response**:
+    - **Status Code**: 200 OK
+    - **Body**:
+    ```json
+    {
+        "profile_id": number,
+        "username": string,
+        "email:" string,
+        "birthdate": string
+    }
+    ```
+    - **Possible Error Codes**
+        - 400
 
 #### PUT /api/profile/{id}
 - **Description**: Update an existing profile by ID.
@@ -294,6 +313,8 @@ TODO define all error codes for the enpoints
         "birthdate": string
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### DELETE /api/profile/{id}
 - **Description**: Disable a profile by ID.
@@ -301,6 +322,8 @@ TODO define all error codes for the enpoints
     - `id` (number) - ID of profile.
 - **Response**:
     - **Status Code**: 204 No Content
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 
 ### Profile_Status
@@ -329,6 +352,8 @@ TODO define all error codes for the enpoints
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### POST /api/profile_status
 - **Description**: Create a new profile status for the logged in user.
@@ -344,6 +369,23 @@ TODO define all error codes for the enpoints
         "content": null | string
     }
     ```
+- **Response**:
+    - **Status Code**: 200 OK
+    - **Body**:
+    ```json
+    {
+        "profile_status_id": number,
+        "date": string,
+        "mood": null | number,
+        "energy_level": null | number,
+        "sleep_quality": null | number,
+        "anxiety_level": null | number,
+        "appetite": null | number,
+        "content": null | string
+    }
+    ```
+    - **Possible Error Codes**
+        - 400, 401
 
 ### Blog_Post
 
@@ -371,6 +413,8 @@ TODO define all error codes for the enpoints
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### GET /api/blog_post/{id}
 - **Description**: Retrieve a specific blog post by ID.
@@ -388,9 +432,11 @@ TODO define all error codes for the enpoints
         "type": number
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### POST /api/blog_post
-- **Description**: Create a new blog post.
+- **Description**: Create a new blog post for the logged in user.
 - **Request Body**:
     ```json
     {
@@ -399,6 +445,20 @@ TODO define all error codes for the enpoints
         "type": number
     }
     ```
+- **Response**:
+    - **Status Code**: 200 OK
+    - **Body**:
+    ```json
+    {
+        "blog_post_id": number,
+        "date": string,
+        "title": string,
+        "content": string,
+        "type": number
+    }
+    ```
+    - **Possible Error Codes**
+        - 400, 401
 
 #### PUT /api/blog_post/{id}
 - **Description**: Update an existing blog post by ID.
@@ -424,6 +484,8 @@ TODO define all error codes for the enpoints
         "type": number
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### DELETE /api/blog_post/{id}
 - **Description**: Delete a blog post by ID.
@@ -431,6 +493,8 @@ TODO define all error codes for the enpoints
     - `id` (number) - ID of the blog post.
 - **Response**:
     - **Status Code**: 204 No Content
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 ### Profile_Tracker
 
@@ -451,6 +515,8 @@ TODO define all error codes for the enpoints
         "track_content": boolean
     }
     ```
+    - **Possible Error Codes**
+        - 401
 
 #### POST /api/profile_tracker
 - **Description**: Create a new profile tracker.
@@ -466,6 +532,23 @@ TODO define all error codes for the enpoints
         "track_content": boolean
     }
     ```
+- **Response**:
+    - **Status Code**: 200 OK
+    - **Body**:
+    ```json
+    {
+        "tracker_id": number,
+        "is_enabled": boolean,
+        "track_mood": boolean,
+        "track_energy_level": boolean,
+        "track_sleep_quality": boolean,
+        "track_anxiety_level": boolean,
+        "track_appetite": boolean,
+        "track_content": boolean
+    }
+    ```
+    - **Possible Error Codes**
+        - 400, 401
 
 #### PUT /api/profile_tracker/{id}
 - **Description**: Update an existing profile tracker by ID.
@@ -498,6 +581,8 @@ TODO define all error codes for the enpoints
         "track_content": boolean
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 ### Comment
 
@@ -523,6 +608,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### GET /api/comment/{id}
 - **Description**: Retrieve a specific comment by ID.
@@ -540,15 +627,31 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         "blog_post_id": number
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### POST /api/comment
 - **Description**: Create a new comment. This creates a new notification of the blog post owner as well.
 - **Request Body**:
     ```json
     {
+        "blog_post_id": number,
         "content": string,
     }
     ```
+- **Response**:
+    - **Status Code**: 200 OK
+    - **Body**:
+    ```json
+    {
+        "comment_id": number,
+        "date": string,
+        "content": string,
+        "username": string
+    }
+    ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### PUT /api/comment/{id}
 - **Description**: Update an existing comment by ID.
@@ -571,6 +674,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         "username": string
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### DELETE /api/comment/{id}
 - **Description**: Delete a comment by ID.
@@ -578,6 +683,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - `id` (number) - ID of the comment.
 - **Response**:
     - **Status Code**: 204 No Content
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 ### Blog_Post_Type
 
@@ -596,6 +703,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 401
 
 ### Notification
 
@@ -616,6 +725,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 401
 
 #### DELETE /api/notification/{id}
 - **Description**: Sets the notification state as read.
@@ -623,6 +734,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - `id` (number) - ID of the notification.
 - **Response**:
     - **Status Code**: 204 No Content
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 ### Group
 
@@ -644,6 +757,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 401
 
 #### GET /api/group/{id}
 - **Description**: Retrieve a specific group by ID.
@@ -659,6 +774,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         "description": string
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### POST /api/group
 - **Description**: Create a new group.
@@ -669,6 +786,18 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         "description": string,
     }
     ```
+- **Response**:
+    - **Status Code**: 200 OK
+    - **Body**:
+    ```json
+    {
+        "group_id": number,
+        "name": string,
+        "description": string
+    }
+    ```
+    - **Possible Error Codes**
+        - 400, 401
 
 #### PUT /api/group/{id}
 - **Description**: Update an existing group by ID.
@@ -691,6 +820,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         "description": string
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### DELETE /api/group/{id}
 - **Description**: Disables the group.
@@ -698,6 +829,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - `id` (number) - ID of the group.
 - **Response**:
     - **Status Code**: 204 No Content
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 ### Group Profile
 TODO: Define POST/PUT/DELETE enpoints
