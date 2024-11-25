@@ -11,24 +11,24 @@
     1. [POST /api/login](#post-apilogin)
     2. [POST /api/logout](#post-apilogout)
 5. [Endpoints](#endpoints)
-    1. [Profile](#profile)
-        1. [GET /api/profile/](#get-apiprofile)
-        2. [POST /api/profile](#post-apiprofile)
-        3. [PUT /api/profile/{id}](#put-apiprofileid)
-        4. [DELETE /api/profile/{id}](#delete-apiprofileid)
-    2. [Profile_Status](#profile_status)
-        1. [GET /api/profile_status](#get-apiprofile_status)
-        2. [POST /api/profile_status](#post-apiprofile_status)
+    1. [User](#user)
+        1. [GET /api/user/](#get-apiuser)
+        2. [POST /api/user](#post-apiuser)
+        3. [PUT /api/user/{id}](#put-apiuserid)
+        4. [DELETE /api/user/{id}](#delete-apiuserid)
+    2. [User_Status](#user_status)
+        1. [GET /api/user_status](#get-apiuser_status)
+        2. [POST /api/user_status](#post-apiuser_status)
     3. [Blog_Post](#blog_post)
         1. [GET /api/blog_post](#get-apiblog_post)
         2. [GET /api/blog_post/{id}](#get-apiblog_postid)
         3. [POST /api/blog_post](#post-apiblog_post)
         4. [PUT /api/blog_post/{id}](#put-apiblog_postid)
         5. [DELETE /api/blog_post/{id}](#delete-apiblog_postid)
-    4. [Profile_Tracker](#profile_tracker)
-        1. [GET /api/profile_tracker](#get-apiprofile_tracker)
-        2. [POST /api/profile_tracker](#post-apiprofile_tracker)
-        3. [PUT /api/profile_tracker/{id}](#put-apiprofile_trackerid)
+    4. [User_Tracker](#user_tracker)
+        1. [GET /api/user_tracker](#get-apiuser_tracker)
+        2. [POST /api/user_tracker](#post-apiuser_tracker)
+        3. [PUT /api/user_tracker/{id}](#put-apiuser_trackerid)
     5. [Comment](#comment)
         1. [GET /api/comment](#get-apicomment)
         2. [GET /api/comment/{id}](#get-apicommentid)
@@ -46,12 +46,12 @@
         3. [POST /api/group](#post-apigroup)
         4. [PUT /api/group/{id}](#put-apigroupid)
         5. [DELETE /api/group/{id}](#delete-apigroupid)
-    9. [Group_Profile](#group_profile)
-        1. [GET /api/group_profile](#get-apigroup_profile)
-        2. [GET /api/group_profile/{id}](#get-apigroup_profileid)
-        3. [POST /api/group_profile](#post-apigroup_profile)
-        4. [PUT /api/group_profile/{id}](#put-apigroup_profileid)
-        5. [DELETE /api/group_profile/{id}](#delete-apigroup_profileid)
+    9. [Group_User](#group_user)
+        1. [GET /api/group_user](#get-apigroup_user)
+        2. [GET /api/group_user/{id}](#get-apigroup_userid)
+        3. [POST /api/group_user](#post-apigroup_user)
+        4. [PUT /api/group_user/{id}](#put-apigroup_userid)
+        5. [DELETE /api/group_user/{id}](#delete-apigroup_userid)
 
 ## Introduction
 This Document describes our REST API Interface Specification of Hopeful Horizons.
@@ -224,10 +224,10 @@ We use the Django JWT authentication mechanism. To authenticate, you need to obt
 ## Endpoints
 TODO define all error codes for the enpoints
 
-### Profile
+### User
 
-#### GET /api/profile
-- **Description**: Retrieve a list of all profiles.
+#### GET /api/user
+- **Description**: Retrieve a list of all Users.
 - **Path Parameters**:
     - `search` (string)[optional] - Search value for the username.
 - **Response**:
@@ -235,9 +235,9 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "profiles": [
+        "users": [
             {
-                "profile_id": number,
+                "user_id": number,
                 "username": string,
             }
         ]
@@ -246,8 +246,8 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 401
 
-#### GET /api/profile/{username}
-- **Description**: Retrieve the logged in user profile.
+#### GET /api/user/{username}
+- **Description**: Retrieve the logged in user.
 - **Path Parameters**:
     - `username` (string) - Username of the logged in user.
 - **Response**:
@@ -255,7 +255,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "profile_id": number,
+        "user_id": number,
         "username": string,
         "email:" string,
         "birthdate": string
@@ -264,8 +264,8 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-#### POST /api/profile
-- **Description**: Create a new profile.
+#### POST /api/user
+- **Description**: Create a new user.
 - **Request Body**:
     ```json
     {
@@ -280,7 +280,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "profile_id": number,
+        "user_id": number,
         "username": string,
         "email:" string,
         "birthdate": string
@@ -289,10 +289,10 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400
 
-#### PUT /api/profile/{id}
-- **Description**: Update an existing profile by ID.
+#### PUT /api/user/{id}
+- **Description**: Update an existing user by ID.
 - **Path Parameters**:
-    - `id` (number) - ID of profile.
+    - `id` (number) - ID of user.
 - **Request Body**:
     ```json
     {
@@ -307,7 +307,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "profile_id": number,
+        "user_id": number,
         "username": string,
         "email:" string,
         "birthdate": string
@@ -316,20 +316,20 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-#### DELETE /api/profile/{id}
-- **Description**: Disable a profile by ID.
+#### DELETE /api/user/{id}
+- **Description**: Disable a user by ID.
 - **Path Parameters**:
-    - `id` (number) - ID of profile.
+    - `id` (number) - ID of user.
 - **Response**:
     - **Status Code**: 204 No Content
     - **Possible Error Codes**
         - 400, 401, 403
 
 
-### Profile_Status
+### User_Status
 
-#### GET /api/profile_status
-- **Description**: Retrieve a list of profile statuses for the logged in user.
+#### GET /api/user_status
+- **Description**: Retrieve a list of user statuses for the logged in user.
 - **Request Parameters**:
     - `from` (string) - Start Date 
     - `to` (string)[optional] - End Date
@@ -338,7 +338,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "profile_statuses": [
+        "user_statuses": [
             {
                 "status_id": number,
                 "date": string,
@@ -355,8 +355,8 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-#### POST /api/profile_status
-- **Description**: Create a new profile status for the logged in user.
+#### POST /api/user_status
+- **Description**: Create a new user status for the logged in user.
 - **Request Body**:
     ```json
     {
@@ -374,7 +374,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "profile_status_id": number,
+        "user_status_id": number,
         "date": string,
         "mood": null | number,
         "energy_level": null | number,
@@ -496,10 +496,10 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-### Profile_Tracker
+### User_Tracker
 
-#### GET /api/profile_tracker
-- **Description**: Retrieve the profile tracker of the logged in user.
+#### GET /api/user_tracker
+- **Description**: Retrieve the user tracker of the logged in user.
 - **Response**:
     - **Status Code**: 200 OK
     - **Body**:
@@ -518,8 +518,8 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 401
 
-#### POST /api/profile_tracker
-- **Description**: Create a new profile tracker.
+#### POST /api/user_tracker
+- **Description**: Create a new user tracker.
 - **Request Body**:
     ```json
     {
@@ -550,10 +550,10 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401
 
-#### PUT /api/profile_tracker/{id}
-- **Description**: Update an existing profile tracker by ID.
+#### PUT /api/user_tracker/{id}
+- **Description**: Update an existing user tracker by ID.
 - **Path Parameters**:
-    - `id` (number) - ID of the profile tracker.
+    - `id` (number) - ID of the user tracker.
 - **Request Body**:
     ```json
     {
@@ -832,11 +832,11 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403
 
-### Group Profile
+### Group User
 TODO: Define POST/PUT/DELETE enpoints
 
-#### GET /api/group_profile
-- **Description**: Retrieve a list of all active and non owner profiles in a specfic group.
+#### GET /api/group_user
+- **Description**: Retrieve a list of all active and non owner users in a specfic group.
 - **Request Parameters**:
     - `group_id` (number) - ID of the group.
 - **Response**:
@@ -844,29 +844,29 @@ TODO: Define POST/PUT/DELETE enpoints
     - **Body**:
     ```json
     {
-        "group_profiles": [
+        "group_users": [
             {
-                "profile_id": number,
+                "user_id": number,
                 "username": string
             }
         ]
     }
     ```
 
-#### POST /api/group_profile
-- **Description**: Create a new group profile. This creates a group notification for the receiving user.
+#### POST /api/group_user
+- **Description**: Create a new group user. This creates a group notification for the receiving user.
 - **Request Body**:
     ```json
     {
         "group_id": number,
-        "profiles": [
-            "profile_id": number
+        "users": [
+            "user_id": number
         ]
     }
     ```
 
-#### PUT /api/group_profile/{id}
-- **Description**: Update an existing group profile by ID.
+#### PUT /api/group_user/{id}
+- **Description**: Update an existing group user by ID.
 - **Path Parameters**:
     - `id` (type) - Description
 - **Request Body**:
@@ -887,9 +887,9 @@ TODO: Define POST/PUT/DELETE enpoints
     }
     ```
 
-#### DELETE /api/group_profile/{id}
-- **Description**: Disable a group profile by ID.
+#### DELETE /api/group_user/{id}
+- **Description**: Disable a group user by ID.
 - **Path Parameters**:
-    - `id` (number) - ID of the group profile.
+    - `id` (number) - ID of the group user.
 - **Response**:
     - **Status Code**: 204 No Content
