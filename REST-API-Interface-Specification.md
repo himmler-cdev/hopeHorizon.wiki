@@ -514,6 +514,7 @@ TODO define all error codes for the enpoints
         "track_content": boolean
     }
     ```
+    - **Status Code**: 204 OK, if no tracker exits for the logged in user
     - **Possible Error Codes**
         - 401
 
