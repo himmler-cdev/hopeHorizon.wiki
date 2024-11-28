@@ -360,7 +360,6 @@ TODO define all error codes for the enpoints
 - **Request Body**:
     ```json
     {
-        "date": string,
         "mood": null | number,
         "energy_level": null | number,
         "sleep_quality": null | number,
