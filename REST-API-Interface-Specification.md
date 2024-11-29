@@ -697,8 +697,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     {
         "blog_post_types": [
             {
-                "blog_post_type_id": number,
-                "name": string
+                "id": number,
+                "type": string
             }
         ]
     }
