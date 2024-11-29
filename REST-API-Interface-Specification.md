@@ -391,6 +391,8 @@ TODO define all error codes for the enpoints
 #### GET /api/blog_post
 - **Description**: Retrieve a list of blog posts. When the role of the logged in User is Therapist, then the list is ordered by date ascending. Othervise the list is ordered by date descending.
 - **Request Parameters**:
+    - `page` (int) - Page of elements shown.
+    - `pageSize` (int)[optional]- Size of elements returned on a single page. Default 10
     - `search` (string)[optional] - Search value for title.
     - `type` (int)[optional] - Type of the blog posts.
     - `owned` (boolean) - Indicator if the blog posts are from the logged in user or not. True = YES, FALSE = NO
@@ -401,6 +403,11 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
+        "pageInformation": {
+           "page": number,
+           "pageSize": number,
+           "actualSize": number
+        },
         "blog_posts": [
             {
                 "blog_post_id": number,
@@ -596,7 +603,12 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Status Code**: 200 OK
     - **Body**:
     ```json
-    {
+    {   
+        "pageInformation": {
+           "page": number,
+           "pageSize": number,
+           "actualSize": number
+        },
         "comments": [
             {
                 "comment_id": number,
