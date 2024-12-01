@@ -414,7 +414,7 @@ TODO define all error codes for the enpoints
                 "date": string,
                 "title": string,
                 "content": string,
-                "type": number
+                "type_id": number
             }
         ]
     }
@@ -435,7 +435,7 @@ TODO define all error codes for the enpoints
         "date": string,
         "title": string,
         "content": string,
-        "type": number
+        "type_id": number
     }
     ```
     - **Possible Error Codes**
@@ -448,7 +448,7 @@ TODO define all error codes for the enpoints
     {
         "title": string,
         "content": string,
-        "type": number
+        "type_id": number
     }
     ```
 - **Response**:
@@ -460,7 +460,7 @@ TODO define all error codes for the enpoints
         "date": string,
         "title": string,
         "content": string,
-        "type": number
+        "type_id": number
     }
     ```
     - **Possible Error Codes**
@@ -475,7 +475,7 @@ TODO define all error codes for the enpoints
     {
         "title": string,
         "content": string,
-        "type": number
+        "type_id": number
     }
     ```
 - **Response**:
@@ -487,7 +487,7 @@ TODO define all error codes for the enpoints
         "date": string,
         "title": string,
         "content": string,
-        "type": number
+        "type_id": number
     }
     ```
     - **Possible Error Codes**
