@@ -237,7 +237,7 @@ TODO define all error codes for the enpoints
     {
         "users": [
             {
-                "user_id": number,
+                "id": number,
                 "username": string,
             }
         ]
@@ -255,7 +255,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "user_id": number,
+        "id": number,
         "username": string,
         "email:" string,
         "birthdate": string
@@ -280,7 +280,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "user_id": number,
+        "id": number,
         "username": string,
         "email:" string,
         "birthdate": string
@@ -307,7 +307,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "user_id": number,
+        "id": number,
         "username": string,
         "email:" string,
         "birthdate": string
@@ -340,7 +340,7 @@ TODO define all error codes for the enpoints
     {
         "user_statuses": [
             {
-                "status_id": number,
+                "id": number,
                 "date": string,
                 "mood": null | number,
                 "energy_level": null | number,
@@ -373,7 +373,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "user_status_id": number,
+        "id": number,
         "date": string,
         "mood": null | number,
         "energy_level": null | number,
@@ -410,7 +410,7 @@ TODO define all error codes for the enpoints
         },
         "blog_posts": [
             {
-                "blog_post_id": number,
+                "id": number,
                 "date": string,
                 "title": string,
                 "content": string,
@@ -431,7 +431,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "blog_post_id": number,
+        "id": number,
         "date": string,
         "title": string,
         "content": string,
@@ -456,7 +456,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "blog_post_id": number,
+        "id": number,
         "date": string,
         "title": string,
         "content": string,
@@ -483,7 +483,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "blog_post_id": number,
+        "id": number,
         "date": string,
         "title": string,
         "content": string,
@@ -511,7 +511,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "tracker_id": number,
+        "id": number,
         "is_enabled": boolean,
         "track_mood": boolean,
         "track_energy_level": boolean,
@@ -544,7 +544,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "tracker_id": number,
+        "id": number,
         "is_enabled": boolean,
         "track_mood": boolean,
         "track_energy_level": boolean,
@@ -578,7 +578,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "tracker_id": number,
+        "id": number,
         "is_enabled": boolean,
         "track_mood": boolean,
         "track_energy_level": boolean,
@@ -611,7 +611,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         },
         "comments": [
             {
-                "comment_id": number,
+                "id": number,
                 "date": string,
                 "content": string,
                 "username": string,
@@ -632,7 +632,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Body**:
     ```json
     {
-        "comment_id": number,
+        "id": number,
         "date": string,
         "content": string,
         "username": string,
@@ -680,7 +680,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Body**:
     ```json
     {
-        "comment_id": number,
+        "id": number,
         "date": string,
         "content": string,
         "username": string
@@ -729,7 +729,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     {
         "notifications": [
             {
-                "notification_id": number,
+                "id": number,
                 "is_read": boolean,
                 "comment_id": null | number,
                 "group_id": null | number
@@ -762,7 +762,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     {
         "groups": [
             {
-                "group_id": number,
+                "id": number,
                 "name": string,
                 "description": string
             }
@@ -781,7 +781,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Body**:
     ```json
     {
-        "group_id": number,
+        "id": number,
         "name": string,
         "description": string
     }
@@ -803,7 +803,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Body**:
     ```json
     {
-        "group_id": number,
+        "id": number,
         "name": string,
         "description": string
     }
@@ -827,7 +827,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Body**:
     ```json
     {
-        "group_id": number,
+        "id": number,
         "name": string,
         "description": string
     }
