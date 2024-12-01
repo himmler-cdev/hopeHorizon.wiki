@@ -589,7 +589,7 @@ TODO define all error codes for the enpoints
     }
     ```
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 400, 401, 403, 404
 
 ### Comment
 
