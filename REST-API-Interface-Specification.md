@@ -439,7 +439,7 @@ TODO define all error codes for the enpoints
     }
     ```
     - **Possible Error Codes**
-        - 400, 401, 403, 404
+        - 401, 403, 404
 
 #### POST /api/blog_post
 - **Description**: Create a new blog post for the logged in user.
