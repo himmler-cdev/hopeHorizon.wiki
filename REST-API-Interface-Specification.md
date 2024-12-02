@@ -259,7 +259,7 @@ TODO define all error codes for the enpoints
         "username": string,
         "email:" string,
         "birthdate": string,
-        "role_id": number
+        "user_role_id": number
     }
     ```
     - **Possible Error Codes**
@@ -274,7 +274,7 @@ TODO define all error codes for the enpoints
         "password" string,
         "email:" string,
         "birthdate": string,
-        "role_id": number
+        "user_role_id": number
     }
     ```
 - **Response**:
@@ -286,7 +286,7 @@ TODO define all error codes for the enpoints
         "username": string,
         "email:" string,
         "birthdate": string,
-        "role_id": number
+        "user_role_id": number
     }
     ```
     - **Possible Error Codes**
@@ -303,7 +303,7 @@ TODO define all error codes for the enpoints
         "password" string,
         "email:" string,
         "birthdate": string,
-        "role_id": number
+        "user_role_id": number
     }
     ```
 - **Response**:
@@ -315,7 +315,7 @@ TODO define all error codes for the enpoints
         "username": string,
         "email:" string,
         "birthdate": string,
-        "role_id": number
+        "user_role_id": number
     }
     ```
     - **Possible Error Codes**
