@@ -258,11 +258,12 @@ TODO define all error codes for the enpoints
         "id": number,
         "username": string,
         "email:" string,
-        "birthdate": string
+        "birthdate": string,
+        "role_id": number
     }
     ```
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 400, 401, 403, 404
 
 #### POST /api/user
 - **Description**: Create a new user.
@@ -272,7 +273,8 @@ TODO define all error codes for the enpoints
         "username": string,
         "password" string,
         "email:" string,
-        "birthdate": string
+        "birthdate": string,
+        "role_id": number
     }
     ```
 - **Response**:
@@ -283,7 +285,8 @@ TODO define all error codes for the enpoints
         "id": number,
         "username": string,
         "email:" string,
-        "birthdate": string
+        "birthdate": string,
+        "role_id": number
     }
     ```
     - **Possible Error Codes**
@@ -299,7 +302,8 @@ TODO define all error codes for the enpoints
         "username": string,
         "password" string,
         "email:" string,
-        "birthdate": string
+        "birthdate": string,
+        "role_id": number
     }
     ```
 - **Response**:
@@ -310,11 +314,12 @@ TODO define all error codes for the enpoints
         "id": number,
         "username": string,
         "email:" string,
-        "birthdate": string
+        "birthdate": string,
+        "role_id": number
     }
     ```
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 400, 401, 403, 404
 
 #### DELETE /api/user/{id}
 - **Description**: Disable a user by ID.
@@ -323,7 +328,7 @@ TODO define all error codes for the enpoints
 - **Response**:
     - **Status Code**: 204 No Content
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 400, 401, 403, 404
 
 
 ### User_Status
