@@ -496,7 +496,7 @@ TODO define all error codes for the enpoints
     }
     ```
     - **Possible Error Codes**
-        - 401, 403, 404
+        - 400, 401, 403, 404
 
 #### DELETE /api/blog_post/{id}
 - **Description**: Delete a blog post by ID.
