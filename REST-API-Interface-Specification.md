@@ -758,9 +758,9 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
 ### Group
 
 #### GET /api/group
-- **Description**: Retrieve a list of groups owned and/or joined by the logged in user.
+- **Description**: Retrieve a list of groups owned or joined by the logged in user.
 - **Request Parameters**:
-    - `owned` (boolean)[optional] - Indicator if the groups are owned by the logged in user.
+    - `owned` (boolean) - Indicator if the groups are owned by the logged in user.
 - **Response**:
     - **Status Code**: 200 OK
     - **Body**:
@@ -776,7 +776,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     }
     ```
     - **Possible Error Codes**
-        - 401
+        - 400, 401
 
 #### GET /api/group/{id}
 - **Description**: Retrieve a specific group by ID.
@@ -793,10 +793,10 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     }
     ```
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 401, 403, 404
 
 #### POST /api/group
-- **Description**: Create a new group.
+- **Description**: Create a new group. Also creates a group user instance for the group owner.
 - **Request Body**:
     ```json
     {
@@ -839,7 +839,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     }
     ```
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 400, 401, 403, 404
 
 #### DELETE /api/group/{id}
 - **Description**: Disables the group.
@@ -848,13 +848,12 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
 - **Response**:
     - **Status Code**: 204 No Content
     - **Possible Error Codes**
-        - 400, 401, 403
+        - 401, 403, 404
 
 ### Group User
-TODO: Define POST/PUT/DELETE enpoints
 
 #### GET /api/group_user
-- **Description**: Retrieve a list of all active and non owner users in a specfic group.
+- **Description**: Retrieve a list of all active and existing and non owner users in a specfic group.
 - **Request Parameters**:
     - `group_id` (number) - ID of the group.
 - **Response**:
@@ -864,15 +863,18 @@ TODO: Define POST/PUT/DELETE enpoints
     {
         "group_users": [
             {
+                "id": number,
                 "user_id": number,
                 "username": string
             }
         ]
     }
     ```
+    - **Possible Error Codes**
+        - 400, 401, 403, 404
 
 #### POST /api/group_user
-- **Description**: Create a new group user. This creates a group notification for the receiving user.
+- **Description**: This creates group notification for the receiving users. #TODO: Notifications
 - **Request Body**:
     ```json
     {
@@ -882,28 +884,10 @@ TODO: Define POST/PUT/DELETE enpoints
         ]
     }
     ```
-
-#### PUT /api/group_user/{id}
-- **Description**: Update an existing group user by ID.
-- **Path Parameters**:
-    - `id` (type) - Description
-- **Request Body**:
-    ```json
-    {
-        "key1": "new_value1",
-        "key2": "new_value2"
-    }
-    ```
-- **Response**:
-    - **Status Code**: 200 OK
-    - **Body**:
-    ```json
-    {
-        "id": "resource_id",
-        "key1": "new_value1",
-        "key2": "new_value2"
-    }
-    ```
+    - **Response**:
+    - **Status Code**: 204 No Content
+    - **Possible Error Codes**
+        - 400, 401, 403
 
 #### DELETE /api/group_user/{id}
 - **Description**: Disable a group user by ID.
