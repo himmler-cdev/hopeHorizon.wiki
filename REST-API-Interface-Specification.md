@@ -402,7 +402,7 @@ TODO define all error codes for the enpoints
     - `search` (string)[optional] - Search value for title.
     - `blog_post_type_id` (int)[optional] - Type id of the blog posts.
     - `owned` (boolean) - Indicator if the blog posts are from the logged in user or not. True = YES, FALSE = NO
-    - `workspace` (boolean)[optional] - Indicator if the list should be the workspace for a therapist. Only commented blog posts are returned.
+    - `workspace` (boolean)[optional] - Indicator if the list should be the workspace for a therapist.
     - `group_name` (string)[optional] - If the selected type is `group` then a group name can be defined.
 - **Response**:
     - **Status Code**: 200 OK
