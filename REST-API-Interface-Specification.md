@@ -409,7 +409,7 @@ TODO define all error codes for the enpoints
     - **Body**:
     ```json
     {
-        "pageInformation": {
+        "page_information": {
            "page": number,
            "pageSize": number,
            "actualSize": number
