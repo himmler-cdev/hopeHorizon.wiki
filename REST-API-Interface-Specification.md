@@ -41,7 +41,7 @@
     7. [Notification](#notification)
         1. [GET /api/notification](#get-apinotification)
         2. [DELETE /api/notification/{id}](#delete-apinotificationid)
-    8. [Group](#group)
+    8. [CustomGroup](#custom_group)
         1. [GET /api/group](#get-apigroup)
         2. [GET /api/group/{id}](#get-apigroupid)
         3. [POST /api/group](#post-apigroup)
@@ -755,7 +755,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403
 
-### Group
+### CustomGroup
 
 #### GET /api/group
 - **Description**: Retrieve a list of groups owned or joined by the logged in user.
