@@ -898,3 +898,5 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - `id` (number) - ID of the group user.
 - **Response**:
     - **Status Code**: 204 No Content
+- **Possible Error Codes**
+        - 401, 403, 404
