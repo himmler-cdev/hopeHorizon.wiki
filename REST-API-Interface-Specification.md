@@ -737,6 +737,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
             {
                 "id": number,
                 "is_read": boolean,
+                "created_at": string,
+                "content": string,
                 "comment_id": null | number,
                 "group_id": null | number
             }
