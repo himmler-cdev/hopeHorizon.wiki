@@ -41,7 +41,7 @@
     7. [Notification](#notification)
         1. [GET /api/notification](#get-apinotification)
         2. [DELETE /api/notification/{id}](#delete-apinotificationid)
-    8. [CustomGroup](#custom_group)
+    8. [CustomGroup](#group)
         1. [GET /api/group](#get-apigroup)
         2. [GET /api/group/{id}](#get-apigroupid)
         3. [POST /api/group](#post-apigroup)
