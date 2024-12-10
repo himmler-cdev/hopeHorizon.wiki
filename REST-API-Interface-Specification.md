@@ -766,7 +766,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Body**:
     ```json
     {
-        "groups": [
+        "custom_groups": [
             {
                 "id": number,
                 "name": string,
