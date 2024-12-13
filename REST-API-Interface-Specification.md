@@ -658,7 +658,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     }
     ```
 - **Response**:
-    - **Status Code**: 200 OK
+    - **Status Code**: 201 CREATED
     - **Body**:
     ```json
     {
