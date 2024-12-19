@@ -17,16 +17,16 @@
         3. [POST /api/user](#post-apiuser)
         4. [PUT /api/user/{id}](#put-apiuserid)
         5. [DELETE /api/user/{id}](#delete-apiuserid)
-    2. [User_Status](#user_status)
-        1. [GET /api/user_status](#get-apiuser_status)
-        2. [POST /api/user_status](#post-apiuser_status)
+    2. [User_Status](#user-status)
+        1. [GET /api/user-status](#get-apiuser_status)
+        2. [POST /api/user-status](#post-apiuser_status)
     3. [Blog-Post](#blog-post)
         1. [GET /api/blog-post](#get-apiblog-post)
         2. [GET /api/blog-post/{id}](#get-apiblog-postid)
         3. [POST /api/blog-post](#post-apiblog-post)
         4. [PUT /api/blog-post/{id}](#put-apiblog-postid)
         5. [DELETE /api/blog-post/{id}](#delete-apiblog-postid)
-    4. [User_Tracker](#user_tracker)
+    4. [User-Tracker](#user-tracker)
         1. [GET /api/user_tracker](#get-apiuser_tracker)
         2. [POST /api/user_tracker](#post-apiuser_tracker)
         3. [PUT /api/user_tracker/{id}](#put-apiuser_trackerid)
@@ -332,9 +332,9 @@ TODO define all error codes for the enpoints
         - 400, 401, 403, 404
 
 
-### User_Status
+### User-Status
 
-#### GET /api/user_status
+#### GET /api/user-status
 - **Description**: Retrieve a list of user statuses for the logged in user.
 - **Request Parameters**:
     - `from` (string) - Start Date 
@@ -361,7 +361,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-#### POST /api/user_status
+#### POST /api/user-status
 - **Description**: Create a new user status for the logged in user.
 - **Request Body**:
     ```json
