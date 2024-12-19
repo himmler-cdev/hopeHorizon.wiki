@@ -20,12 +20,12 @@
     2. [User_Status](#user_status)
         1. [GET /api/user_status](#get-apiuser_status)
         2. [POST /api/user_status](#post-apiuser_status)
-    3. [Blog_Post](#blog_post)
-        1. [GET /api/blog_post](#get-apiblog_post)
-        2. [GET /api/blog_post/{id}](#get-apiblog_postid)
-        3. [POST /api/blog_post](#post-apiblog_post)
-        4. [PUT /api/blog_post/{id}](#put-apiblog_postid)
-        5. [DELETE /api/blog_post/{id}](#delete-apiblog_postid)
+    3. [Blog-Post](#blog-post)
+        1. [GET /api/blog-post](#get-apiblog-post)
+        2. [GET /api/blog-post/{id}](#get-apiblog-postid)
+        3. [POST /api/blog-post](#post-apiblog-post)
+        4. [PUT /api/blog-post/{id}](#put-apiblog-postid)
+        5. [DELETE /api/blog-post/{id}](#delete-apiblog-postid)
     4. [User_Tracker](#user_tracker)
         1. [GET /api/user_tracker](#get-apiuser_tracker)
         2. [POST /api/user_tracker](#post-apiuser_tracker)
@@ -36,8 +36,8 @@
         3. [POST /api/comment](#post-apicomment)
         4. [PUT /api/comment/{id}](#put-apicommentid)
         5. [DELETE /api/comment/{id}](#delete-apicommentid)
-    6. [Blog_Post_Type](#blog_post_type)
-        1. [GET /api/blog_post_type](#get-apiblog_post_type)
+    6. [Blog-Post-Type](#blog-post-type)
+        1. [GET /api/blog-post-type](#get-apiblog-post-type)
     7. [Notification](#notification)
         1. [GET /api/notification](#get-apinotification)
         2. [DELETE /api/notification/{id}](#delete-apinotificationid)
@@ -392,9 +392,9 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401
 
-### Blog_Post
+### Blog-Post
 
-#### GET /api/blog_post
+#### GET /api/blog-post
 - **Description**: Retrieve a list of blog posts. When the role of the logged in User is Therapist, then the list is ordered by date ascending. Othervise the list is ordered by date descending.
 - **Request Parameters**:
     - `page` (int) - Page of elements shown.
@@ -428,7 +428,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-#### GET /api/blog_post/{id}
+#### GET /api/blog-post/{id}
 - **Description**: Retrieve a specific blog post by ID.
 - **Path Parameters**:
     - `id` (number) - ID of the blog post.
@@ -447,7 +447,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 401, 403, 404
 
-#### POST /api/blog_post
+#### POST /api/blog-post
 - **Description**: Create a new blog post for the logged in user.
 - **Request Body**:
     ```json
@@ -472,7 +472,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401
 
-#### PUT /api/blog_post/{id}
+#### PUT /api/blog-post/{id}
 - **Description**: Update an existing blog post by ID.
 - **Path Parameters**:
     - `id` (number) - ID of the blog post.
@@ -481,7 +481,7 @@ TODO define all error codes for the enpoints
     {
         "title": string,
         "content": string,
-        "blog_post_type_id": number
+        "blog-post-type-id": number
     }
     ```
 - **Response**:
@@ -499,7 +499,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403, 404
 
-#### DELETE /api/blog_post/{id}
+#### DELETE /api/blog-post/{id}
 - **Description**: Delete a blog post by ID.
 - **Path Parameters**:
     - `id` (number) - ID of the blog post.
@@ -704,9 +704,9 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403
 
-### Blog_Post_Type
+### Blog-Post-Type
 
-#### GET /api/blog_post_type
+#### GET /api/blog-post-type
 - **Description**: Retrieve a list of all blog post types.
 - **Response**:
     - **Status Code**: 200 OK
