@@ -41,18 +41,18 @@
     7. [Notification](#notification)
         1. [GET /api/notification](#get-apinotification)
         2. [DELETE /api/notification/{id}](#delete-apinotificationid)
-    8. [Custom_Group](#custom_group)
-        1. [GET /api/group](#get-apigroup)
-        2. [GET /api/group/{id}](#get-apigroupid)
-        3. [POST /api/group](#post-apigroup)
-        4. [PUT /api/group/{id}](#put-apigroupid)
-        5. [DELETE /api/group/{id}](#delete-apigroupid)
-    9. [Group_User](#group_user)
-        1. [GET /api/group_user](#get-apigroup_user)
-        2. [GET /api/group_user/{id}](#get-apigroup_userid)
-        3. [POST /api/group_user](#post-apigroup_user)
-        4. [PUT /api/group_user/{id}](#put-apigroup_userid)
-        5. [DELETE /api/group_user/{id}](#delete-apigroup_userid)
+    8. [Forum](#forum)
+        1. [GET /api/forum](#get-apiforum)
+        2. [GET /api/forum/{id}](#get-apiforumid)
+        3. [POST /api/forum](#post-apiforum)
+        4. [PUT /api/forum/{id}](#put-apiforumid)
+        5. [DELETE /api/forum/{id}](#delete-apiforumid)
+    9. [Forum-User](#user)
+        1. [GET /api/forum-user](#get-apiforum-user)
+        2. [GET /api/forum-user/{id}](#get-apiforum-userid)
+        3. [POST /api/forum-user](#post-apiforum-user)
+        4. [PUT /api/forum-user/{id}](#put-apiforum-userid)
+        5. [DELETE /api/forum-user/{id}](#delete-apiforum-userid)
 
 ## Introduction
 This Document describes our REST API Interface Specification of Hopeful Horizons.
@@ -403,7 +403,7 @@ TODO define all error codes for the enpoints
     - `blog_post_type_id` (int)[optional] - Type id of the blog posts.
     - `owned` (boolean) - Indicator if the blog posts are from the logged in user or not. True = YES, FALSE = NO
     - `workspace` (boolean)[optional] - Indicator if the list should be the workspace for a therapist.
-    - `group_name` (string)[optional] - If the selected type is `group` then a group name can be defined.
+    - `forum_name` (string)[optional] - If the selected type is `forum` then a forumname can be defined.
 - **Response**:
     - **Status Code**: 200 OK
     - **Body**:
@@ -508,9 +508,9 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401, 403
 
-### User_Tracker
+### User-Tracker
 
-#### GET /api/user_tracker
+#### GET /api/user-tracker
 - **Description**: Retrieve the user tracker of the logged in user.
 - **Response**:
     - **Status Code**: 200 OK
@@ -531,7 +531,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 401
 
-#### POST /api/user_tracker
+#### POST /api/user-tracker
 - **Description**: Create a new user tracker.
 - **Request Body**:
     ```json
@@ -563,7 +563,7 @@ TODO define all error codes for the enpoints
     - **Possible Error Codes**
         - 400, 401
 
-#### PUT /api/user_tracker/{id}
+#### PUT /api/user-tracker/{id}
 - **Description**: Update an existing user tracker by ID.
 - **Path Parameters**:
     - `id` (number) - ID of the user tracker.
@@ -741,7 +741,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
                 "content": string,
                 "user_id": number,
                 "comment_id": null | number,
-                "group_id": null | number
+                "forum_id": null | number
             }
         ]
     }
@@ -758,18 +758,18 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403
 
-### Custom_Group
+### Forum
 
-#### GET /api/group
-- **Description**: Retrieve a list of groups owned or joined by the logged in user.
+#### GET /api/forum
+- **Description**: Retrieve a list of forums owned or joined by the logged in user.
 - **Request Parameters**:
-    - `owned` (boolean) - Indicator if the groups are owned by the logged in user.
+    - `owned` (boolean) - Indicator if the forums are owned by the logged in user.
 - **Response**:
     - **Status Code**: 200 OK
     - **Body**:
     ```json
     {
-        "custom_groups": [
+        "custom_forums": [
             {
                 "id": number,
                 "name": string,
@@ -781,10 +781,10 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401
 
-#### GET /api/group/{id}
-- **Description**: Retrieve a specific group by ID.
+#### GET /api/forum/{id}
+- **Description**: Retrieve a specific forumby ID.
 - **Path Parameters**:
-    - `id` (number) - ID of the group.
+    - `id` (number) - ID of the forum.
 - **Response**:
     - **Status Code**: 200 OK
     - **Body**:
@@ -798,8 +798,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 401, 403, 404
 
-#### POST /api/group
-- **Description**: Create a new group. Also creates a group user instance for the group owner.
+#### POST /api/forum
+- **Description**: Create a new forum. Also creates a forum user instance for the forum owner.
 - **Request Body**:
     ```json
     {
@@ -820,8 +820,8 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401
 
-#### PUT /api/group/{id}
-- **Description**: Update an existing group by ID.
+#### PUT /api/forum/{id}
+- **Description**: Update an existing forum by ID.
 - **Path Parameters**:
     - `id` (type) - Description
 - **Request Body**:
@@ -844,27 +844,27 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403, 404
 
-#### DELETE /api/group/{id}
-- **Description**: Disables the group.
+#### DELETE /api/forum/{id}
+- **Description**: Disables the forum.
 - **Path Parameters**:
-    - `id` (number) - ID of the group.
+    - `id` (number) - ID of the forum.
 - **Response**:
     - **Status Code**: 204 No Content
     - **Possible Error Codes**
         - 401, 403, 404
 
-### Group User
+### Forum User
 
-#### GET /api/group_user
-- **Description**: Retrieve a list of all active and existing and non owner users in a specfic group.
+#### GET /api/forum-user
+- **Description**: Retrieve a list of all active and existing and non owner users in a specfic forum.
 - **Request Parameters**:
-    - `group_id` (number) - ID of the group.
+    - `forum_id` (number) - ID of the forum.
 - **Response**:
     - **Status Code**: 200 OK
     - **Body**:
     ```json
     {
-        "group_users": [
+        "forum-users": [
             {
                 "id": number,
                 "user_id": number,
@@ -876,12 +876,12 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403, 404
 
-#### POST /api/group_user
-- **Description**: This creates group notification for the receiving users. #TODO: Notifications
+#### POST /api/forum-user
+- **Description**: This creates forum notification for the receiving users. #TODO: Notifications
 - **Request Body**:
     ```json
     {
-        "group_id": number,
+        "forum_id": number,
         "users": [
             "user_id": number
         ]
@@ -892,10 +892,10 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
     - **Possible Error Codes**
         - 400, 401, 403
 
-#### DELETE /api/group_user/{id}
-- **Description**: Disable a group user by ID.
+#### DELETE /api/forum-user/{id}
+- **Description**: Disable a forum user by ID.
 - **Path Parameters**:
-    - `id` (number) - ID of the group user.
+    - `id` (number) - ID of the forum user.
 - **Response**:
     - **Status Code**: 204 No Content
     - **Possible Error Codes**
