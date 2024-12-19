@@ -412,7 +412,7 @@ TODO define all error codes for the enpoints
         "page_information": {
            "page": number,
            "page_size": number,
-           "actualSize": number
+           "actual_size": number
         },
         "blog_posts": [
             {
@@ -613,7 +613,7 @@ Returns first 10 newest comments if page is 0, else the page increases the offse
         "pageInformation": {
            "page": number,
            "page_size": number,
-           "actualSize": number
+           "actual_size": number
         },
         "comments": [
             {
