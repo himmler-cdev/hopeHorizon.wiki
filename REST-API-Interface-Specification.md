@@ -12,7 +12,7 @@
     2. [POST /api/logout](#post-apilogout)
 5. [Endpoints](#endpoints)
     1. [User](#user)
-        1. [GET /api/user/](#get-apiuser)
+        1. [GET /api/user](#get-apiuser)
         2. [GET /api/user/{username}](#get-apiuserusername)
         3. [POST /api/user](#post-apiuser)
         4. [PUT /api/user/{id}](#put-apiuserid)
@@ -260,7 +260,7 @@ TODO define all error codes for the enpoints
         "username": string,
         "email:" string,
         "birthdate": string,
-        "user_role_id": number
+        "user_role": string
     }
     ```
     - **Possible Error Codes**
@@ -275,7 +275,6 @@ TODO define all error codes for the enpoints
         "password" string,
         "email:" string,
         "birthdate": string,
-        "user_role_id": number
     }
     ```
 - **Response**:
@@ -287,7 +286,7 @@ TODO define all error codes for the enpoints
         "username": string,
         "email:" string,
         "birthdate": string,
-        "user_role_id": number
+        "user_role": string
     }
     ```
     - **Possible Error Codes**
@@ -304,7 +303,6 @@ TODO define all error codes for the enpoints
         "password" string,
         "email:" string,
         "birthdate": string,
-        "user_role_id": number
     }
     ```
 - **Response**:
@@ -316,7 +314,7 @@ TODO define all error codes for the enpoints
         "username": string,
         "email:" string,
         "birthdate": string,
-        "user_role_id": number
+        "user_role": string
     }
     ```
     - **Possible Error Codes**
