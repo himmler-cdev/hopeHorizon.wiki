@@ -258,7 +258,7 @@ TODO define all error codes for the enpoints
     {
         "id": number,
         "username": string,
-        "email:" string,
+        "email": string,
         "birthdate": string,
         "user_role": string
     }
