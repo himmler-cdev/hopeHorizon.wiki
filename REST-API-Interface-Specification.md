@@ -410,7 +410,7 @@ TODO define all error codes for the enpoints
         "page_information": {
            "page": number,
            "page_size": number,
-           "actual_size": number
+           "total_size": number
         },
         "blog_posts": [
             {
